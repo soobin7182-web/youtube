@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { analyzeAndSuggestTopics, generateFinalScript } from './services/geminiService';
+import { analyzeAndSuggestTopics, generateFinalScript, setApiKey } from './services/geminiService';
 import { ScriptState, AppStep } from './types';
 import Button from './components/ui/Button';
 import GeneratedResult from './components/GeneratedResult';
 import MarkdownRenderer from './components/MarkdownRenderer';
+import ApiKeySettings from './components/ApiKeySettings';
 import { Wand2, Youtube, AlertCircle, Sparkles, ArrowRight, BrainCircuit, RotateCcw } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -15,6 +16,11 @@ const App: React.FC = () => {
     finalResult: null,
     error: null,
   });
+
+  // API 키 변경 핸들러
+  const handleApiKeyChange = (apiKey: string) => {
+    setApiKey(apiKey);
+  };
 
   // Step 1: Analyze and Suggest
   const handleAnalyze = async () => {
@@ -178,6 +184,9 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background text-zinc-100 font-sans selection:bg-primary/30">
+      {/* API Key Settings */}
+      <ApiKeySettings onApiKeyChange={handleApiKeyChange} />
+
       {/* Background Decor */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] opacity-30"></div>

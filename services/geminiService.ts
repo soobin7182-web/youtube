@@ -1,19 +1,26 @@
 import { GoogleGenAI } from "@google/genai";
 import { AnalysisResult, GeneratedScript } from "../types";
 
-const apiKey = process.env.API_KEY;
+// API 키를 동적으로 가져오는 함수
+let currentApiKey: string = '';
 
-if (!apiKey) {
-  console.error("API_KEY is not defined in process.env");
-}
+export const setApiKey = (key: string) => {
+  currentApiKey = key;
+};
 
-const ai = new GoogleGenAI({ apiKey: apiKey || '' });
+const getAI = () => {
+  const apiKey = currentApiKey || import.meta.env.VITE_GEMINI_API_KEY || '';
+  if (!apiKey) {
+    throw new Error("API 키가 설정되지 않았습니다. 설정 버튼을 눌러 API 키를 입력해주세요.");
+  }
+  return new GoogleGenAI({ apiKey });
+};
 
 // Step 1: Analyze structure and suggest topics
 export const analyzeAndSuggestTopics = async (
   originalTranscript: string
 ): Promise<AnalysisResult> => {
-  if (!apiKey) throw new Error("API Key is missing.");
+  const ai = getAI();
 
   const prompt = `
     당신은 대한민국 최고의 유튜브 컨설턴트입니다. 아래 제공되는 "바이럴 영상 대본"을 분석하세요.
@@ -56,7 +63,7 @@ export const generateFinalScript = async (
   analysis: string,
   targetTopic: string
 ): Promise<GeneratedScript> => {
-  if (!apiKey) throw new Error("API Key is missing.");
+  const ai = getAI();
 
   const prompt = `
     당신은 전문 방송 작가입니다. 
