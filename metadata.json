@@ -1,0 +1,5 @@
+{
+  "name": "TubeAlchemy",
+  "description": "유튜브 떡상 영상의 대본을 분석하여 새로운 주제의 대본을 생성해주는 AI 도구입니다.",
+  "requestFramePermissions": []
+}
